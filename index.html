@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>多轮对话助手</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="settings-panel" aria-labelledby="app-title">
+        <div class="title-group">
+          <p class="eyebrow">纯前端 LLM 应用</p>
+          <h1 id="app-title">多轮对话助手</h1>
+          <p class="intro">
+            输入你的模型服务配置和问题，助手会在每次请求时携带本轮会话历史，实现连续上下文对话。
+          </p>
+        </div>
+
+        <form id="config-form" class="config-grid">
+          <div class="secret-box" aria-live="polite">
+            <div>
+              <span class="field-title">大模型 API Key</span>
+              <p id="api-key-status">未填写，仅在当前页面内存中暂存。</p>
+            </div>
+            <button id="api-key-button" class="secondary" type="button">填写 Key</button>
+          </div>
+
+          <label>
+            <span>接口地址</span>
+            <input
+              id="api-url"
+              type="url"
+              placeholder="填写兼容 chat/completions 的接口地址"
+              required
+            />
+          </label>
+
+          <label>
+            <span>模型名称</span>
+            <input id="model-name" type="text" placeholder="填写你要调用的模型 ID" required />
+          </label>
+
+          <div class="web-search-box">
+            <label class="check-row">
+              <input id="web-enabled" type="checkbox" />
+              <span>启用联网搜索</span>
+            </label>
+
+            <div class="secret-box">
+              <div>
+                <span class="field-title">联网搜索 Token</span>
+                <p id="web-token-status">未填写，仅启用联网搜索时需要。</p>
+              </div>
+              <button id="web-token-button" class="secondary" type="button">填写 Token</button>
+            </div>
+
+            <label>
+              <span>搜索域名过滤（可选）</span>
+              <input
+                id="web-domain"
+                type="text"
+                placeholder="例如：example.com；不限制可留空"
+              />
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section class="chat-panel" aria-label="对话区">
+        <div id="messages" class="messages" aria-live="polite">
+          <article class="message assistant">
+            <div class="message-role">助手</div>
+            <div class="message-content">
+              你好，请填写模型配置后开始提问。你的 API Key 只会保存在当前页面内存中，不会写入文件。
+            </div>
+          </article>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div id="error" class="error" role="alert"></div>
+
+        <form id="chat-form" class="composer">
+          <label for="user-input" class="sr-only">用户输入</label>
+          <textarea
+            id="user-input"
+            rows="3"
+            placeholder="输入你的问题，按 Enter 发送；按 Shift + Enter 换行"
+            required
+          ></textarea>
+          <div class="actions">
+            <button id="clear-button" class="secondary" type="button">清空对话</button>
+            <button id="send-button" type="submit">生成回复</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <dialog id="secret-dialog" class="secret-dialog">
+      <form id="secret-form" method="dialog">
+        <h2 id="secret-title">填写凭据</h2>
+        <p id="secret-help">
+          凭据只会暂存在当前页面内存中，刷新或关闭页面后会自动清除。
+        </p>
+        <label>
+          <span id="secret-label">凭据</span>
+          <input
+            id="secret-input"
+            type="password"
+            autocomplete="off"
+            placeholder="请粘贴你的凭据"
+            required
+          />
+        </label>
+        <div class="dialog-actions">
+          <button id="secret-cancel" class="secondary" type="button">取消</button>
+          <button type="submit">保存到内存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
